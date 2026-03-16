@@ -70,8 +70,9 @@ async function validateConfig(config: ServerConfig): Promise<void> {
 function parseArgs(): ServerConfig {
   const args = process.argv.slice(2);
   const config: ServerConfig = {
-    projectId: '',
-    location: 'US' 
+    projectId: process.env.BIGQUERY_PROJECT_ID || '',
+    location: process.env.BIGQUERY_LOCATION || 'US',
+    keyFilename: process.env.BIGQUERY_KEY_FILE
   };
 
   for (let i = 0; i < args.length; i++) {
